@@ -1,4 +1,3 @@
-# Method Surrogates
 Method surrogates allow you to do the following:
 - Examine and modify all the arguments to a method.
 - Continue or cancel the execution of a method. In essence, one can bypass a method.
