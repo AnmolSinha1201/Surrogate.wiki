@@ -31,6 +31,3 @@ and then we use it like any other C# object
 ```cs
 var retVal = instance.ActualMethod(inputText, ref num);
 ```
-
-# Dynamic Type Builder
-Surrogate also contains a `DynamicTypeBuilder` API which can help developers build their own classes and objects on the fly and it is 100% compatible with Surrogate's base functionality. Check the wiki for more information
