@@ -25,3 +25,4 @@ In case a `false` is returned from the implemented method, all the subsequent su
 
 ## Changelog
 - `v1.0.0` -> `v2.0.0` Removed the `Execute` sub method to allow for multiple `IMethodSurrogate` to be stacked. Actual methods are now executed outside `IMethodSurrogate`, and as a result, one can also no longer observe `ref` and `out` arguments coming out of an actual method call.
+- `v1.0.0` -> `v2.0.0` Changed the signature from `IMethodSurrogateInfo` class to simple arguments.
