@@ -19,4 +19,10 @@ One can also use this to modify arguments if the actual method itself is a `ref`
 
 In case a `false` is returned from the implemented method, all the subsequent surrogates of type `IMethodSurrogate` would **NOT** be called. Furthermore, the actual method will also **NOT** be called. The execution of surrogates will then continue as normal, i.e. `IReturnSurrogate`s would be called normally. However, a `default(ReturnType)` would be the input parameter for them. In case the return type of actual method was `void`, a `null` would be passed to `IReturnSurrogate`.
 
-Also note that if the `AttributeUsage` of such attributes is anything but `Methods`, they would simply be not called.
+## Gotchas
+- Also note that if the `AttributeUsage` of such attributes is anything but `Methods`, they would simply be not called.
+- A **method needs to be marked as `virtual` for this surrogate to actually work**. If the method is not `virtual`, it would simply be skipped.
+- The order of execution of these surrogates is **not** guaranteed by default. Use `IOrderOfExecution` interface to ensure order.
+
+## Changelog
+- `v1.0.0` -> `v2.0.0` Removed the `Execute` sub method to allow for multiple `IMethodSurrogate` to be stacked. Actual methods are now executed outside `IMethodSurrogate`, and as a result, one can also no longer observe `ref` and `out` arguments coming out of an actual method call.
